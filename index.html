@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Café Étoile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>☕ Café Étoile ✨</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#contact">Contact</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to Café Étoile — a cozy corner for coffee lovers and foodies. 🌟</p>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu">
+      <div class="item">
+        <h3>Espresso</h3>
+        <p>₹120</p>
+        <button onclick="addToCart('espresso')">Add to Cart</button>
+        <div class="counter" id="espresso">0 added</div>
+      </div>
+      <div class="item">
+        <h3>Cappuccino</h3>
+        <p>₹150</p>
+        <button onclick="addToCart('cappuccino')">Add to Cart</button>
+        <div class="counter" id="cappuccino">0 added</div>
+      </div>
+      <div class="item">
+        <h3>Latte</h3>
+        <p>₹160</p>
+        <button onclick="addToCart('latte')">Add to Cart</button>
+        <div class="counter" id="latte">0 added</div>
+      </div>
+      <div class="item">
+        <h3>Croissant</h3>
+        <p>₹80</p>
+        <button onclick="addToCart('croissant')">Add to Cart</button>
+        <div class="counter" id="croissant">0 added</div>
+      </div>
+      <div class="item">
+        <h3>Cheesecake</h3>
+        <p>₹200</p>
+        <button onclick="addToCart('cheesecake')">Add to Cart</button>
+        <div class="counter" id="cheesecake">0 added</div>
+      </div>
+      <div class="item">
+        <h3>Brownie</h3>
+        <p>₹110</p>
+        <button onclick="addToCart('brownie')">Add to Cart</button>
+        <div class="counter" id="brownie">0 added</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specialties">
+    <h2>Our Specialties</h2>
+    <p>✨ French-style coffee & desserts, made with love.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 +91 6356506305</p>
+    <p>📧 cafeetoile@gmail.com</p>
+    <p>📍 Rajkot, India</p>
+  </section>
+
+  <!-- ⭐ New Review Section -->
+  <section id="reviews">
+    <h2>Leave a Review</h2>
+    <form onsubmit="submitReview(event)">
+      <label for="name">Your Name:</label><br>
+      <input type="text" id="name" name="name" required><br><br>
+
+      <label for="review">Your Review:</label><br>
+      <textarea id="review" name="review" rows="4" required></textarea><br><br>
+
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Café Étoile. All Rights Reserved. Grade 10 CPA project by Param Lalani & Yug Sureja
+    </p>
+  </footer>
+
+  <script>
+    // Cart counters
+    const cart = {
+      espresso: 0,
+      cappuccino: 0,
+      latte: 0,
+      croissant: 0,
+      cheesecake: 0,
+      brownie: 0
+    };
+
+    function addToCart(item) {
+      cart[item]++;
+      document.getElementById(item).innerText = cart[item] + " added";
+    }
+
+    // Review submission
+    function submitReview(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const review = document.getElementById("review").value;
+      alert("Thank you, " + name + "! Your review has been submitted:\n\n" + review);
+
+      // Reset form after submit
+      document.getElementById("name").value = "";
+      document.getElementById("review").value = "";
+    }
+  </script>
+
+</body>
+</html>
